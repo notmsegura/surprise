@@ -273,14 +273,22 @@ def show_input_ballot_form(state: State) -> Page:
             Header(f"Input Ballot — {category}", level=1),
             Text("Judge Name:"),
             TextBox("input_judge_name", default_value=state.input_judge_name),
-            Text(
-                "Enter Ranks (Comma-separated, e.g. 'Joey Miller 1st, Johnny Depp 2nd'):"
+            Row(
+                Text("Enter Ranks (Comma-separated, "),
+                Text(
+                    "e.g. 'Joey Miller 1st, Johnny Depp 2nd'",
+                    color="blue",
+                    italic=True,
+                ),
+                Text("):"),
             ),
             TextBox("input_ranks_text", default_value=state.input_ranks_text),
-            CheckBox(
-                "input_is_official",
-                default_value=state.input_is_official,
-                label="Mark as Official Round Ballot",
+            Row(
+                CheckBox(
+                    "input_is_official",
+                    default_value=state.input_is_official,
+                ),
+                Text("Official Ballot"),
             ),
             Button("Submit Ballot", submit_ballot),
             Text(state.form_message, bold=True),
@@ -429,9 +437,9 @@ run_unit_tests()
 set_site_information(
     "Matthew Segura CISC106",
     "Speech Competition Scoring System",
-    "Calculates average competitor rankings across categories.",
-    "CISC 106",
-    "Speech competition ballot scoring system planning document",
+    "None",
+    "Final Project: 0 - Selection, Final Project: 1 - Design",
+    "https://github.com/notmsegura/speac-tabulation-tool/",
 )
 
 start_server(load_state())
